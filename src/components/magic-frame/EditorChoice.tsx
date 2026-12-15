@@ -27,8 +27,8 @@ export function EditorChoice({ onChoose }: { onChoose: (tool: keyof typeof toolT
             </div>
 
             <button type="button" onClick={()=>onChoose('design')} className="flex w-full items-center justify-between rounded-xl bg-[#f7eee6] p-4 text-left text-[#533625]">
-                <span><b className="block text-base">사진 편지부터 90년대 필름까지</b>디자인 10종 무료로 미리 보기</span>
-                <span className="flex items-center text-sm font-semibold">+4,900원<ChevronRight size={16}/></span>
+                <span><b className="block text-base">내 사진으로 디자인 10종 체험하기</b>사진 편지, 90년대 필름, 영화 포스터 등</span>
+                <ChevronRight className="shrink-0" size={18}/>
             </button>
             <button type="button" className={styles.gallery} onClick={()=>onChoose('gallery')}>
                 <ImageIcon size={18}/>{toolTitles.gallery} · 4분할, 9분할 외 66가지<ChevronRight size={16}/>

@@ -43,6 +43,7 @@ export function DesignStudio({session}:{session?:Buyer|null}){
         finally{if(url)URL.revokeObjectURL(url);setBusy(false)}
     }
     const price=designPrice.toLocaleString('ko-KR')+'원';
+    const canOrder=!!session&&process.env.NEXT_PUBLIC_MF_DESIGN_CHECKOUT==='true';
     const button='block w-full rounded-xl bg-[#463327] py-3.5 text-center font-bold text-white disabled:opacity-40';
     async function pay(){
         if(!session||!photo||!fits||!canvas.current||busy)return;
@@ -55,7 +56,7 @@ export function DesignStudio({session}:{session?:Buyer|null}){
     }
     return <section className="mx-auto max-w-lg space-y-4 text-slate-800 break-keep">
         <div className="text-center"><h2 className="text-xl font-bold">{review?'마지막으로 확인해 주세요':label}</h2>
-            <p className="mt-1 text-sm text-slate-600">미리보기 무료 · 이 디자인으로 제작 시 +{price}</p></div>
+            <p className="mt-1 text-sm text-slate-600">{canOrder?<>사진과 문구는 자유롭게 바꿔 보세요.<br/>이 디자인으로 제작하면 {price}이 추가돼요.</>:<>내 사진과 문구로 바꿔 볼 수 있어요.<br/>지금은 체험만 가능해요. 제작 주문은 준비 중이에요.</>}</p></div>
         <div className="relative mx-auto w-[64%] max-w-[265px] border-[7px] border-white shadow-lg">
             <canvas width={1500} height={2000} ref={canvas} aria-label={label+' 미리보기'} className="block w-full"/>
             {!photo&&<span className="absolute left-2 top-2 rounded bg-black/60 px-2 py-1 text-xs text-white">예시 사진</span>}
@@ -75,9 +76,9 @@ export function DesignStudio({session}:{session?:Buyer|null}){
         <label className="block text-sm font-medium">문구<textarea className="mt-1 w-full rounded-xl border p-3 text-base" rows={3} maxLength={200} value={message??body} onChange={e=>setMessage(e.target.value)}/></label>
         <button className="text-sm underline" onClick={()=>{setTitle(undefined);setMessage(undefined)}}>예시 문구로 되돌리기</button>
         <button className={button} disabled={!photo||busy||!fits} onClick={()=>{setReview(true);window.scrollTo(0,0)}}>최종 모습 확인하기</button></>:<>
-        <p className="text-sm text-center">사진 위치와 맞춤법을 확인해 주세요.<br/>이대로 제작하며 별도 시안이나 수정은 포함되지 않아요.</p>
-        {session&&process.env.NEXT_PUBLIC_MF_DESIGN_CHECKOUT==='true'?<button className={button} disabled={busy} onClick={pay}>{busy?'결제 준비 중…':price+' 결제하고 사진 제출하기'}</button>:
-            <p className="rounded-xl bg-amber-50 p-3 text-center text-sm">{session?'디자인 결제를 준비 중이에요.':'체험 화면에서는 결제되거나 사진이 제출되지 않아요.'}</p>}
+        {canOrder?<><p className="text-sm text-center">사진 위치와 맞춤법을 확인해 주세요.<br/>이대로 제작하며 별도 시안이나 수정은 포함되지 않아요.</p>
+            <button className={button} disabled={busy} onClick={pay}>{busy?'결제 준비 중…':price+' 결제하고 사진 제출하기'}</button></>:
+            <p className="rounded-xl bg-amber-50 p-3 text-center text-sm">{session?'실제 액자에 넣을 사진은 ‘다시 선택’에서 한 장 또는 여러 장을 골라 등록해 주세요.':'체험용 화면이라 사진은 제출되지 않아요.'}</p>}
         <button className="w-full py-2 underline" disabled={busy} onClick={()=>setReview(false)}>다시 편집하기</button></>}
         {error&&<p role="alert" className="text-red-700">{error}</p>}
         <EditingHelp/><StyleSuggestion/>
