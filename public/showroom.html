@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>펀스마켓 | 사진 굿즈와 아이디어 선물</title>
+  <meta name="description" content="매직액자와 사진 굿즈를 구경하고, 개인 맞춤 선물과 기업·단체 제작을 문의하세요.">
+  <link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="store.css">
+  <script defer src="store.js"></script>
+</head>
+<body>
+<a class="skip" href="#catalog">상품 목록으로 건너뛰기</a>
+<header class="wrap">
+  <a href="showroom.html" aria-label="펀스마켓 홈"><img class="logo" src="funsmarket.svg" alt="펀스마켓"></a>
+  <div class="links"><a href="#catalog">상품 둘러보기</a><a href="#business">기업·단체 제작</a></div>
+  <div class="tools">
+    <a class="upload" data-route="market">매직액자 사진 등록</a>
+    <button id="saved"><span class="icon-heart"></span><span class="wide">찜</span><span id="total">0</span></button>
+    <button class="ask">구매·제작 문의</button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="feature" aria-label="매직액자">
+    <div class="story">
+      <span class="tag">사진 주문제작</span>
+      <h1>매직액자</h1>
+      <p>거울에 불을 켜면 사진이 나타나요. <br>한 장을 크게 넣거나 여러 장을 모아 담을 수 있어요.</p>
+      <div class="detail-links"><button id="more">자세히 보기 <span aria-hidden="true">→</span></button></div>
+    </div>
+    <div class="stage">
+      <button class="pair" data-id="0" aria-label="매직액자 상세 보기">
+        <span><img src="mirror-off.png" alt="불을 끈 우드 프레임의 거울"><b>조명 끔</b></span>
+        <span><img src="mirror-on.png" alt="불을 켰을 때 나타나는 사진"><b>조명 켬</b></span>
+      </button>
+
+    </div>
+  </section>
+  <section id="catalog" aria-labelledby="listing">
+    <div class="bar">
+      <h2 id="listing">상품 둘러보기</h2>
+      <nav aria-label="상품 분류">
+        <button data-filter="all">전체</button><button data-filter="photo">사진 굿즈</button>
+        <button data-filter="fan">팬미팅·생일 카페</button><button data-filter="team">기업·행사</button>
+      </nav>
+    </div>
+    <div id="grid"></div>
+    <button hidden id="batch" class="solid">찜한 상품 함께 문의하기</button>
+  </section>
+  <section id="business">
+    <img src="product/box.webp" alt="갈색 상자에 매직액자 띠지를 두른 포장 예시" loading="lazy">
+    <div>
+      <h2>기업·단체 제작</h2>
+      <p>같은 사진으로 여러 개를 만드시나요?<br>받는 분마다 다른 사진을 넣으시나요?</p>
+      <p>사진이 몇 종류인지, 몇 개를 언제까지 받아야 하는지 알려주세요. 포장이나 개별 배송이 필요하면 함께 적어주세요.</p>
+      <button id="quote" class="solid">단체 견적 문의</button>
+    </div>
+  </section>
+  <section class="service">
+    <h2>매직액자를 주문하셨나요?</h2>
+    <div>
+      <a data-route="market">사진 등록 <span>↗</span></a>
+      <a data-route="track">주문 현황 <span>↗</span></a>
+      <a data-route="preview">사진 편집 체험 <span>↗</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <strong>펀스마켓</strong>
+    <a href="https://pf.kakao.com/_aGLExj/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담 ↗</a>
+    <a href="mailto:fms211215@gmail.com">fms211215@gmail.com</a>
+    <a href="#top">맨 위로 ↑</a>
+    <p>사진 제출 후 수정이 필요하면 카카오톡이나 이메일로 알려주세요. 일부 상품은 제작 예시로 AI 이미지를 사용했습니다.</p>
+  </div>
+</footer>
+<dialog aria-labelledby="title"><button id="close" aria-label="닫기">×</button><div id="detail"></div></dialog>
+<div id="notice" role="status"></div>
+</body></html>
