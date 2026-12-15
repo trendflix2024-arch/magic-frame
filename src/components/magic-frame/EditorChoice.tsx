@@ -1,6 +1,7 @@
 import { ChevronRight, ImageIcon } from 'lucide-react';
 import { YoutubeCarousel } from './YoutubeCarousel';
 import { EditingHelp } from './EditingHelp';
+import { StyleSuggestion } from './StyleSuggestion';
 import styles from './EditorChoice.module.css';
 
 export const toolTitles = {
@@ -27,11 +28,9 @@ export function EditorChoice({ onChoose }: { onChoose: (tool: keyof typeof toolT
                 ))}
             </div>
 
-            <button type="button" onClick={()=>onChoose('design')} className="flex w-full items-center justify-between rounded-xl bg-[#f7eee6] p-4 text-left text-[#533625]">
-                <span><b className="block text-base">스타일 10종 직접 꾸미기 · +4,900원</b>사진과 문구를 직접 넣어요. 지금은 체험만 가능해요.</span>
-                <ChevronRight className="shrink-0" size={18}/>
-            </button>
             <div className="mt-2"><EditingHelp /></div>
+            <div className="mt-3 flex items-center justify-between px-3 text-sm text-slate-600"><span>스타일 골라 직접 꾸미기</span><b>준비 중</b></div>
+            <StyleSuggestion />
             <button type="button" className={styles.gallery} onClick={()=>onChoose('gallery')}>
                 <ImageIcon size={18}/>{toolTitles.gallery} · 4분할, 9분할 외 66가지<ChevronRight size={16}/>
             </button>
