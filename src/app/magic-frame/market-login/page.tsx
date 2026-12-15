@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, Suspense } from 'react';
+import { useState, useCallback, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, Phone, ArrowRight, Loader2, AlertCircle, Mail, MessageCircle, RotateCcw, Package, Store, ChevronDown } from 'lucide-react';
@@ -26,17 +26,6 @@ function MarketLoginInner() {
     const [submittedUserId, setSubmittedUserId] = useState<string | null>(null);
     const [resetting, setResetting] = useState(false);
     const [resetError, setResetError] = useState('');
-
-    // 기존 세션이 있으면 편집 페이지로 자동 이동
-    useEffect(() => {
-        const raw = localStorage.getItem('magic_frame_session');
-        if (raw) {
-            try {
-                const s = JSON.parse(raw);
-                if (s?.userId) router.replace('/magic-frame/edit');
-            } catch { /* ignore */ }
-        }
-    }, [router]);
 
     const handleResubmit = useCallback(async () => {
         if (!submittedUserId) return;
@@ -118,9 +107,17 @@ function MarketLoginInner() {
                             </div>
                             <h2 className="text-lg font-bold text-slate-800">이미 제출이 완료되었습니다</h2>
                             <p className="text-sm text-slate-500 leading-relaxed">
-                                사진이 확정되어 제작 중에 있습니다.<br />
-                                사진 변경을 원하시면 아래 버튼을 눌러 다시 제출하거나, 채널로 문의해 주세요.
+                                사진이 정상 접수됐어요. 주문 현황에서 제작과 발송 단계를 확인하세요.
                             </p>
+                            <button onClick={() => {
+                                sessionStorage.setItem('mf_name', name.trim());
+                                sessionStorage.setItem('mf_phone', phone.replace(/\D/g, ''));
+                                sessionStorage.removeItem('mf_haengbun');
+                                router.push('/magic-frame/track');
+                            }} className="w-full py-4 bg-indigo-600 text-white font-bold rounded-xl flex items-center justify-center gap-2">
+                                <Package size={16} /> 주문 현황 보기
+                            </button>
+                            <p className="text-sm text-slate-600">사진 변경은 제출 후 30분 이내에 다시 제출해 주세요.</p>
                             <div className="space-y-3">
                                 {resetError && (
                                     <p className="text-red-500 text-xs flex items-center justify-center gap-1">
@@ -128,20 +125,18 @@ function MarketLoginInner() {
                                     </p>
                                 )}
                                 <button onClick={handleResubmit} disabled={resetting}
-                                    className={`w-full py-4 bg-gradient-to-r ${colorClass} text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-60 flex items-center justify-center gap-2`}>
+                                    className="w-full py-3 border rounded-xl text-indigo-700 font-bold disabled:opacity-60 flex items-center justify-center gap-2">
                                     {resetting
                                         ? <><Loader2 size={16} className="animate-spin" /> 처리 중...</>
                                         : <><RotateCcw size={16} /> 다시 제출하기</>}
                                 </button>
                             </div>
                             <button onClick={() => {
-                                sessionStorage.setItem('mf_name', name.trim());
-                                sessionStorage.setItem('mf_phone', phone);
-                                router.push('/magic-frame/track');
-                            }}
-                                className="w-full py-4 bg-white border-2 border-indigo-200 text-indigo-600 font-bold rounded-xl hover:bg-indigo-50 transition-all flex items-center justify-center gap-2">
-                                <Package size={16} /> 주문 현황 보기
-                            </button>
+                                localStorage.removeItem('magic_frame_session');
+                                setSubmitted(false); setSubmittedUserId(null); setResetError('');
+                                setName('');
+                            }} className="font-semibold underline underline-offset-4">다른 액자 사진 등록하기</button>
+                            <p className="text-sm text-slate-600">여러 개 주문하셨다면 같은 연락처로 성함 뒤에 숫자를 붙여 주세요. 예) 김펀스1, 김펀스2</p>
                             <div className="flex flex-col gap-2 pt-2">
                                 <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noopener noreferrer"
                                     className="flex items-center justify-center gap-2 px-4 py-3 bg-amber-400 text-white font-bold rounded-xl hover:bg-amber-500 transition-colors">
