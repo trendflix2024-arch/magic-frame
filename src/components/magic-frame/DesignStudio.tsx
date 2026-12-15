@@ -12,17 +12,16 @@ export function DesignStudio({session}:{session?:Buyer|null}){
     const [index,select]=useState(0);
     const [id,label,heading,body]=designs[index];
     const [title,setTitle]=useState<string>(),[message,setMessage]=useState<string>();
-    const [photo,setPhoto]=useState<HTMLImageElement>(),[sample,setSample]=useState<HTMLImageElement>();
+    const [photo,setPhoto]=useState<HTMLImageElement>(),[samples,setSamples]=useState<HTMLImageElement[]>([]);
     const [crop,setCrop]=useState(center),[fits,setFits]=useState(false);
     const [review,setReview]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
     const canvas=useRef<HTMLCanvasElement>(null);
     const strip=useRef<HTMLDivElement>(null);
-    const current=photo||sample;
+    const current=photo||samples[index];
     useEffect(()=>{
-        const dog=new Image();
-        dog.src='/frame-gifts.png';
-        Promise.all([dog.decode(),document.fonts.ready,...['400 70px "Nanum Pen Script"','700 70px "Gowun Batang"','700 70px EditorShop'].map(f=>document.fonts.load(f,'사진').catch(()=>[]))])
-            .then(()=>setSample(dog)).catch(()=>setError('예시를 불러오지 못했어요. 내 사진을 선택해 주세요.'));
+        const sheets=['gifts','scenes','events'].map(name=>{const img=new Image();img.src='/frame-'+name+'.png';return img});
+        Promise.all([...sheets.map(img=>img.decode()),document.fonts.ready,...['400 70px "Nanum Pen Script"','700 70px "Gowun Batang"','700 70px EditorShop'].map(f=>document.fonts.load(f,'사진').catch(()=>[]))])
+            .then(()=>setSamples([0,0,1,0,0,0,0,1,1,2].map(i=>sheets[i]))).catch(()=>setError('예시를 불러오지 못했어요. 내 사진을 선택해 주세요.'));
     },[]);
     useEffect(()=>{
         if(current&&canvas.current)setFits(paint(canvas.current,current,id,title??heading,message??body,crop,!photo));
@@ -30,9 +29,9 @@ export function DesignStudio({session}:{session?:Buyer|null}){
     useEffect(()=>{
         if(current)strip.current?.querySelectorAll('canvas').forEach((c,i)=>{
             const [style,,t,m]=designs[i];
-            paint(c,current,style,t,m,center,!photo);
+            paint(c,photo||samples[i],style,t,m,center,!photo);
         });
-    },[current,photo,review]);
+    },[current,photo,review,samples]);
     async function choose(file:File){
         setError('');setBusy(true);
         let url='';

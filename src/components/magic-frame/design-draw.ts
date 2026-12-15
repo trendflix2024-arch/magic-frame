@@ -17,7 +17,8 @@ export function paint(canvas:HTMLCanvasElement, image:HTMLImageElement, style:De
         const sw=Math.min(iw,w/ratio),sh=Math.min(ih,h/ratio);
         c.save();
         c.filter=effect;
-        c.drawImage(image,(iw-sw)*crop.x,(ih-sh)*crop.y,sw,sh,x,y,w,h);
+        const slot=sample?({letter:3,film:1,cinema:3,memory:0,thanks:3,proposal:2,instant:1,grad:0,verse:2,cover:0})[style]:0;
+        c.drawImage(image,iw*(slot%2)+(iw-sw)*crop.x,ih*Math.floor(slot/2)+(ih-sh)*crop.y,sw,sh,x,y,w,h);
         c.restore();
     }
     function shade(){
