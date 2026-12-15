@@ -1,4 +1,5 @@
 "use client";
+import { EditingHelp } from './EditingHelp';
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { Plus, X, Crop, RefreshCw, Move } from 'lucide-react';
@@ -1096,6 +1097,7 @@ export function CollageMaker({ onFinalize }: CollageProps) {
             </div>
 
             <TabbedControls {...controlsProps} />
+            {hasAnyImage && <EditingHelp />}
 
             {/* 이동 드래그 중 손가락을 따라다니는 썸네일 */}
             {moveDrag?.moved && slotImages[moveDrag.from] && (

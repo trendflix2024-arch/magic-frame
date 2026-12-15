@@ -193,7 +193,7 @@ function ask(ids=[],bulk=false,back=null){
   // Messages stay in the browser until the customer opens a channel.
   const drafts=[
     ['안녕하세요. '+(names||'상품')+' 구매 문의드려요.','수량: ','원하는 옵션: ','궁금한 점: '].join('\n'),
-    ['안녕하세요. 단체 제작 문의드려요.','상품: '+names,'행사 또는 용도: ','수량: ','받아야 하는 날짜: ','사진·문구 종류와 포장 요청: '].join('\n')
+    ['안녕하세요. 단체 제작 문의드려요.','상품: '+names,'행사 또는 용도: '+(ids.length===1&&ids[0]===0?idea:''),'수량: ','받아야 하는 날짜: ','사진·문구 종류와 포장 요청: '].join('\n')
   ];
   show('<div class="request"><h2 id="title">구매·제작 문의</h2>'+
     '<div class="choice"><button>개인 구매</button><button>단체 제작</button></div>'+
@@ -226,6 +226,7 @@ function ask(ids=[],bulk=false,back=null){
   if(back!==null)$('#return').onclick=()=>product(back);
 }
 $('.ask').onclick=()=>ask([],['team','fan'].includes(mode));
-$('#quote').onclick=()=>ask([],true);
+const idea=(new URLSearchParams(location.search).get('idea')||'').replace(/[^가-힣0-9 ·]/g,'').slice(0,30);
+$('#quote').onclick=()=>ask(idea?[0]:[],true);
 $('#batch').onclick=()=>ask([...picks],true);
 render();

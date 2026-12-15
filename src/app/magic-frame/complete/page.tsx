@@ -113,6 +113,25 @@ export default function MagicFrameComplete() {
                         </div>
                     )}
 
+                    <a href="/showroom.html#photo" target="_blank" rel="noopener noreferrer"
+                        className="group flex items-center justify-between gap-2 overflow-hidden rounded-2xl bg-[#fff0de] py-4 pl-[5%] pr-[4%] text-left text-[#38251b] focus-visible:outline-indigo-600">
+                        <span className="shrink-0">
+                            <img src="/funsmarket.svg" alt="펀스마켓" width="60" height="18" />
+                            <span className="mt-2 block text-[15px] font-bold leading-snug tracking-tight min-[360px]:text-[17px]">
+                                사진 한 장으로<br />또 뭘 만들 수 있을까?
+                            </span>
+                            <span className="mt-3 block text-xs underline underline-offset-4 group-hover:text-[#a33e11]">
+                                사진 굿즈 구경하기 ↗<span className="sr-only"> (새 탭)</span>
+                            </span>
+                        </span>
+                        <span className="relative aspect-[1.35] w-[45%] max-w-[175px]">
+                            <img src="/gift-1.jpg" alt="포토 조명 펜꽂이"
+                                className="absolute left-0 top-0 aspect-square w-[68%] -rotate-6 border-[3px] border-white object-cover shadow-md" />
+                            <img src="/gift-2.jpg" alt="냉장고 포토 마그넷"
+                                className="absolute bottom-0 right-0 aspect-square w-[53%] rotate-6 border-[3px] border-white object-cover shadow-md" />
+                        </span>
+                    </a>
+
                     {/* Contact */}
                     <div className="bg-slate-50 rounded-2xl p-5 space-y-3 text-sm">
                         <p className="text-slate-500 font-medium">수정이 필요하신 경우 아래로 문의해 주세요</p>

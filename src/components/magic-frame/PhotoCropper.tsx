@@ -1,4 +1,5 @@
 "use client";
+import { EditingHelp } from './EditingHelp';
 
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { ImagePlus, ZoomIn, Type, RotateCcw, Check, SlidersHorizontal, Save, Plus, Trash2 } from 'lucide-react';
@@ -717,6 +718,7 @@ export function PhotoCropper({ onFinalize }: CropperProps) {
                 </div>
 
                 {/* Buttons */}
+                {imageSrc && <EditingHelp />}
                 <div className="space-y-2 pt-2">
                     <button onClick={handleFinalize} disabled={!imageSrc}
                         className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 hover:shadow-xl transition-all disabled:opacity-40 flex items-center justify-center gap-2">
