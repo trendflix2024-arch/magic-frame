@@ -63,7 +63,9 @@ export async function POST(req: NextRequest) {
             .from('magic-frame')
             .getPublicUrl(filename);
 
-        const publicUrl = `${urlData.publicUrl}?v=${Date.now()}`;
+        const notice = formData.get('notice');
+        const marker = typeof notice === 'string' && /^[a-f0-9]{32}$/.test(notice) ? '&notice=' + notice : '';
+        const publicUrl = `${urlData.publicUrl}?v=${Date.now()}${marker}`;
 
         // Update user record — submitted_at 은 첫 제출 시에만 설정 (재제출 시 원래 시각 보존)
         const now = new Date().toISOString();

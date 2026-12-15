@@ -68,6 +68,7 @@ export default function MagicFrameEditPage() {
             formData.append('image', confirmedBlob, 'photo.jpg');
             formData.append('userId', session.userId);
             formData.append('imageType', confirmedType);
+            if (session.noticeRef) formData.append('notice', session.noticeRef);
 
             const res = await fetch('/api/magic-frame/upload', {
                 method: 'POST',

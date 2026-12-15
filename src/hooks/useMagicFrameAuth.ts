@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
 interface MFSession {
+    noticeRef?: string;
     userId: string;
     name: string;
     phone: string;

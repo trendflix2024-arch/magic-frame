@@ -17,6 +17,8 @@ function MarketLoginInner() {
     // ?source=xxx 전용 링크로 들어오면 구매처가 미리 선택된다
     const sourceParam = searchParams.get('source');
     const [source, setSource] = useState(isMarketSource(sourceParam) ? sourceParam : '');
+    const noticeRef = source === sourceParam && /^[a-f0-9]{32}$/.test(searchParams.get('notice') || '')
+        ? searchParams.get('notice') : undefined;
 
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
@@ -41,6 +43,7 @@ function MarketLoginInner() {
             if (data.error) { setResetError(data.error); return; }
             localStorage.setItem('magic_frame_session', JSON.stringify({
                 userId: submittedUserId,
+                noticeRef,
                 name: name.trim(),
                 phone,
                 source,
@@ -51,7 +54,7 @@ function MarketLoginInner() {
         } finally {
             setResetting(false);
         }
-    }, [submittedUserId, name, phone, source, router]);
+    }, [submittedUserId, name, phone, source, router, noticeRef]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -81,6 +84,7 @@ function MarketLoginInner() {
 
             localStorage.setItem('magic_frame_session', JSON.stringify({
                 userId: data.userId,
+                noticeRef,
                 name: name.trim(),
                 phone: cleanPhone,
                 source,
