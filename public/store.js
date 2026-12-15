@@ -197,7 +197,7 @@ function ask(ids=[],bulk=false,back=null){
   ];
   show('<div class="request"><h2 id="title">구매·제작 문의</h2>'+
     '<div class="choice"><button>개인 구매</button><button>단체 제작</button></div>'+
-    '<p>아는 내용만 적어 주세요. 카카오톡으로 보내려면 아래 내용을 복사해 채팅창에 붙여 넣으세요.</p>'+
+    '<p>아는 내용만 적어 주세요. 내용을 복사한 뒤 카카오톡 상담창에 붙여 넣고 보내 주세요.</p>'+
     '<textarea aria-label="문의 문안" rows="6" maxlength="1000"></textarea>'+
     '<button id="copy">내용 복사</button><a class="kakao" href="https://pf.kakao.com/_aGLExj/chat" target="_blank" rel="noopener noreferrer">카카오톡 상담 열기 ↗</a>'+
     '<a id="mail">이메일로 문의하기 ↗</a>'+(back!==null?'<button id="return">← 상품으로 돌아가기</button>':'')+'</div>');
@@ -211,6 +211,7 @@ function ask(ids=[],bulk=false,back=null){
   }
   function choose(n){
     index=n;
+    $('.kakao').textContent=n?'카카오톡 단체 견적 상담 ↗':'카카오톡 구매 상담 ↗';
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
     msg.value=drafts[n];
     update();

@@ -73,12 +73,12 @@ export function MagicFrameLayout({
             {/* Footer */}
             {!hideFooter && <footer className="bg-white border-t border-slate-200 py-6">
                 <div className="max-w-4xl mx-auto px-4 text-center space-y-3">
-                    <p className="text-xs text-slate-400 font-medium">문의하기</p>
+                    <p className="text-sm text-slate-600 font-medium">사진 등록부터 단체 제작까지 문의하세요</p>
                     <div className="flex items-center justify-center gap-4">
                         <a href={KAKAO_CHANNEL_URL}
                             target="_blank" rel="noopener noreferrer"
-                            className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-amber-600 transition-colors">
-                            <MessageCircle size={13} /> 카카오톡 채널
+                            className="flex items-center gap-1.5 rounded-lg bg-[#fee500] px-4 py-3 text-sm font-bold text-[#381e1f] hover:bg-yellow-300">
+                            <MessageCircle size={16} /> 카카오톡으로 상담하기
                         </a>
                         <span className="text-slate-200">|</span>
                         <a href={`mailto:${SUPPORT_EMAIL}`}

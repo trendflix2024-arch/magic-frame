@@ -1,4 +1,4 @@
-export const KAKAO_CHANNEL_URL = 'http://pf.kakao.com/_aGLExj/chat';
+export const KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_aGLExj/chat';
 export const SUPPORT_EMAIL = 'fms211215@gmail.com';
 
 // ── 함께 배송 가능한 상품 ──

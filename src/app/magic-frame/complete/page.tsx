@@ -134,11 +134,11 @@ export default function MagicFrameComplete() {
 
                     {/* Contact */}
                     <div className="bg-slate-50 rounded-2xl p-5 space-y-3 text-sm">
-                        <p className="text-slate-500 font-medium">수정이 필요하신 경우 아래로 문의해 주세요</p>
+                        <p className="text-slate-600 font-medium">사진을 바꾸고 싶으세요? 제작 전인지 먼저 확인해 드릴게요.</p>
                         <div className="flex flex-col gap-2">
                             <a href={KAKAO_CHANNEL_URL} target="_blank" rel="noopener noreferrer"
-                                className="flex items-center justify-center gap-2 px-4 py-3 bg-amber-400 text-white font-bold rounded-xl hover:bg-amber-500 transition-colors">
-                                <MessageCircle size={16} /> 카카오톡 채널 문의
+                                className="flex items-center justify-center gap-2 px-4 py-3 bg-[#fee500] text-[#381e1f] font-bold rounded-xl hover:bg-yellow-300 transition-colors">
+                                <MessageCircle size={16} /> 카카오톡으로 사진 변경 문의
                             </a>
                             <a href={`mailto:${SUPPORT_EMAIL}`}
                                 className="flex items-center justify-center gap-2 px-4 py-3 bg-white text-slate-600 font-bold rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors">
