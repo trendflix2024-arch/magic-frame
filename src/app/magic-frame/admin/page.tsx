@@ -7,6 +7,7 @@ import { ShieldAlert, RefreshCw, LogOut, Loader2, ClipboardList, Package, Youtub
 import { OrdersTab } from "@/components/magic-frame/admin/OrdersTab";
 import { ProductsTab } from "@/components/magic-frame/admin/ProductsTab";
 import { YoutubeTab } from "@/components/magic-frame/admin/YoutubeTab";
+import { SuggestionInbox } from "@/components/magic-frame/StyleSuggestion";
 import { Gallery } from "@/components/magic-frame/Gallery";
 import { ADMIN_TOKEN_KEY, clearAdminToken } from "@/lib/admin-token";
 
@@ -107,7 +108,7 @@ export default function MagicFrameAdminPage() {
             <div className="max-w-5xl mx-auto px-4 py-6 space-y-4">
                 {tab === "orders" && <OrdersTab key={`orders-${refreshKey}`} />}
                 {tab === "products" && <ProductsTab key={`products-${refreshKey}`} />}
-                {tab === "gallery" && <Gallery key={`gallery-${refreshKey}`} isAdmin={true} />}
+                {tab === "gallery" && <><SuggestionInbox/><Gallery key={`gallery-${refreshKey}`} isAdmin={true} /></>}
                 {tab === "youtube" && <YoutubeTab key={`youtube-${refreshKey}`} />}
             </div>
         </div>

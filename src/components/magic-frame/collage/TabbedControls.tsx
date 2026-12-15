@@ -8,9 +8,9 @@ import { LayoutSection, RatioSection, StyleSection, TextSection, ActionsSection 
 type Tab = 'layout' | 'style' | 'text';
 
 const TABS: { key: Tab; label: string; icon: typeof LayoutGrid }[] = [
-    { key: 'layout', label: '레이아웃', icon: LayoutGrid },
-    { key: 'style', label: '스타일', icon: Palette },
-    { key: 'text', label: '텍스트', icon: Type },
+    { key: 'layout', label: '사진 배치', icon: LayoutGrid },
+    { key: 'style', label: '꾸미기', icon: Palette },
+    { key: 'text', label: '문구', icon: Type },
 ];
 
 export function TabbedControls(props: ControlsProps) {

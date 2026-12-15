@@ -19,7 +19,7 @@ export function LayoutSection({ layout, filterSlots, filteredLayouts, isPortrait
     return (
         <div>
             <label className="text-sm font-medium text-slate-500 mb-2 block flex items-center gap-1">
-                <LayoutGrid size={12} /> 레이아웃
+                <LayoutGrid size={12} /> 사진 배치
             </label>
             <div className="flex gap-1 mb-3 bg-slate-100 rounded-lg p-1">
                 {([null, 1, 2, 4, 6, 9] as (number | null)[]).map(s => (
@@ -77,7 +77,7 @@ type RatioSectionProps = Pick<ControlsProps, 'ratio' | 'setRatio'>;
 export function RatioSection({ ratio, setRatio }: RatioSectionProps) {
     return (
         <div>
-            <label className="text-sm font-medium text-slate-500 mb-2 block">콜라주 비율</label>
+            <label className="text-sm font-medium text-slate-500 mb-2 block">액자 방향</label>
             <div className="flex gap-2">
                 {(['3:4', '4:3'] as const).map(r => (
                     <button
@@ -149,7 +149,7 @@ export function TextSection({ texts, selectedTextId, selectedText, setSelectedTe
         <div className="space-y-3">
             <div className="flex items-center justify-between">
                 <h4 className="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-                    <Type size={13} /> 텍스트 <span className="text-[10px] font-medium text-slate-400">(선택)</span>
+                    <Type size={13} /> 문구 <span className="text-[10px] font-medium text-slate-400">(선택)</span>
                 </h4>
                 <button onClick={addText}
                     className="flex items-center gap-1 px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-lg hover:bg-indigo-700 transition-colors">

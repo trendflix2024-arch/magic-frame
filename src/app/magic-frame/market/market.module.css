@@ -89,7 +89,11 @@
 .category h3{font-weight:720;font-size:14px}
 .category>div{display:flex;gap:0 14px;flex-wrap:wrap}
 .category button{min-height:30px;color:#5c5650;font-size:13px}
-.category [data-preview=true],.category a{text-underline-offset:3px;text-decoration:underline;color:#4935ac}
+.category a{text-underline-offset:3px;text-decoration:underline;color:#4935ac}
+.legend{padding:8px 12px;background:#f5f3fc;border-radius:10px}
+.legend p{margin:0 0 5px;color:#37304b}
+.legend span,.category [data-preview=true]{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:#4935ac}
+.legend span{margin-right:16px;font-size:14px}
 .category [aria-expanded=true]{font-weight:700}
 .category p{background:#f7f6f2;padding:10px}
 .verse,.dawn,.letter{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font:700 11cqw/1.45 'Gowun Batang',serif}

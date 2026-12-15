@@ -1,0 +1,15 @@
+@font-face{font-family:EditorShop;src:url('/PretendardVariable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+.choice{font:450 15px/1.45 EditorShop,sans-serif;color:#282631;text-align:center;word-break:keep-all;letter-spacing:-.025em}
+.choice h1{font-size:clamp(21px,5.9vw,26px);font-weight:710;letter-spacing:-.04em}
+.choice p{color:#62606b;margin-top:6px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:23px 0 16px}
+.options button{display:flex;align-items:center;flex-direction:column;overflow:hidden;background:#fff;border-radius:15px;border:1px solid #e3e2ea;padding-bottom:16px;color:#62606b;font-size:14px}
+.options button:hover,.options button:focus-visible{border-color:#7862cd}
+.options strong,.gallery{display:flex;align-items:center;justify-content:center;color:#24232c;font-size:clamp(15px,4.3vw,18px);font-weight:680}
+.options strong{gap:3px;margin:13px 0 3px}
+.options strong svg{color:#684cd6}
+.frame{display:block;position:relative;width:100%;aspect-ratio:485/625;background:url('/frame-white.jpg') 1.94% 55.47%/206.185% auto no-repeat}
+.print{position:absolute;inset:14.25% 14.4% 9.4% 14.8%;clip-path:polygon(0 0,100% .5%,97.6% 100%,.8% 98.5%);border-radius:2.5%;background:url('/frame-gifts.png') 0 0 / 200% 200%;box-shadow:inset 0 1px 4px #452f2277}
+.print[data-layout=collage]{background-position:100% 0}
+.gallery{margin:10px auto 0;min-height:48px;color:#575265;gap:8px;font-size:15px;font-weight:520}
+@media(max-width:360px){.options{gap:8px}.options strong{gap:0}.options button{font-size:13px}}

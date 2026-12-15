@@ -2,15 +2,16 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Layers, Crop, ImageIcon, Sparkles, ArrowRight, ArrowLeft, X, ChevronRight } from 'lucide-react';
+import { Sparkles, ArrowRight, ArrowLeft, X } from 'lucide-react';
 import Link from 'next/link';
 import { MagicFrameLayout } from '@/components/magic-frame/MagicFrameLayout';
 import { CollageMaker } from '@/components/magic-frame/CollageMaker';
 import { PhotoCropper } from '@/components/magic-frame/PhotoCropper';
-import { Gallery } from '@/components/magic-frame/Gallery';
-import { YoutubeCarousel } from '@/components/magic-frame/YoutubeCarousel';
+import { SampleGallery } from '@/components/magic-frame/SampleGallery';
+import { EditorChoice, toolTitles } from '@/components/magic-frame/EditorChoice';
 
-type Tool = 'collage' | 'crop' | 'gallery';
+import { DesignStudio } from '@/components/magic-frame/DesignStudio';
+type Tool = keyof typeof toolTitles;
 
 export default function MagicFramePreviewPage() {
     const [selectedTool, setSelectedTool] = useState<Tool | null>(null);
@@ -23,7 +24,7 @@ export default function MagicFramePreviewPage() {
         setShowOrderModal(true);
     };
 
-    const toolTitles: Record<string, string> = { collage: '콜라주 메이커', crop: '개별 사진 크롭', gallery: '샘플 갤러리' };
+
 
     return (
         <MagicFrameLayout>
@@ -43,68 +44,9 @@ export default function MagicFramePreviewPage() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -12 }}
                         transition={{ duration: 0.25 }}
-                        className="max-w-sm mx-auto px-4 py-6 space-y-3"
+                        className="max-w-lg mx-auto px-4 py-6"
                     >
-                        {/* 사용 가이드 영상 */}
-                        <YoutubeCarousel />
-
-                        <p className="text-center text-base font-semibold text-slate-700 pt-4 pb-2 break-keep">
-                            어떤 방식으로 편집할까요?
-                        </p>
-
-                        {/* 콜라주 메이커 */}
-                        <motion.button
-                            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0, duration: 0.3 }}
-                            whileTap={{ scale: 0.97 }}
-                            onClick={() => setSelectedTool('collage')}
-                            className="w-full bg-white rounded-2xl p-5 flex items-center gap-4 text-left border border-slate-100 shadow-sm active:scale-[0.98] transition-transform"
-                        >
-                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-violet-200/70">
-                                <Layers size={24} className="text-white" />
-                            </div>
-                            <div className="flex-1">
-                                <p className="font-bold text-slate-900 text-[15px] leading-snug">콜라주 메이커</p>
-                                <p className="text-[13px] text-slate-400 mt-1 break-keep leading-relaxed">최대 9장을 한 액자에 배치해요</p>
-                            </div>
-                            <ChevronRight size={18} className="text-slate-300 flex-shrink-0" />
-                        </motion.button>
-
-                        {/* 개별 사진 크롭 */}
-                        <motion.button
-                            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.08, duration: 0.3 }}
-                            whileTap={{ scale: 0.97 }}
-                            onClick={() => setSelectedTool('crop')}
-                            className="w-full bg-white rounded-2xl p-5 flex items-center gap-4 text-left border border-slate-100 shadow-sm active:scale-[0.98] transition-transform"
-                        >
-                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-500 to-cyan-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-teal-200/70">
-                                <Crop size={24} className="text-white" />
-                            </div>
-                            <div className="flex-1">
-                                <p className="font-bold text-slate-900 text-[15px] leading-snug">개별 사진 크롭</p>
-                                <p className="text-[13px] text-slate-400 mt-1 break-keep leading-relaxed">3:4, 4:3 비율로 정밀하게 편집해요</p>
-                            </div>
-                            <ChevronRight size={18} className="text-slate-300 flex-shrink-0" />
-                        </motion.button>
-
-                        {/* 샘플 갤러리 */}
-                        <motion.button
-                            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.16, duration: 0.3 }}
-                            whileTap={{ scale: 0.97 }}
-                            onClick={() => setSelectedTool('gallery')}
-                            className="w-full bg-white rounded-2xl p-5 flex items-center gap-4 text-left border border-slate-100 shadow-sm active:scale-[0.98] transition-transform"
-                        >
-                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-600 flex items-center justify-center flex-shrink-0 shadow-lg shadow-rose-200/70">
-                                <ImageIcon size={24} className="text-white" />
-                            </div>
-                            <div className="flex-1">
-                                <p className="font-bold text-slate-900 text-[15px] leading-snug">샘플 갤러리</p>
-                                <p className="text-[13px] text-slate-400 mt-1 break-keep leading-relaxed">완성된 예시 작품들을 확인해요</p>
-                            </div>
-                            <ChevronRight size={18} className="text-slate-300 flex-shrink-0" />
-                        </motion.button>
+                        <EditorChoice onChoose={setSelectedTool} />
                     </motion.div>
                 ) : (
                     /* ── 도구 화면 ── */
@@ -136,8 +78,9 @@ export default function MagicFramePreviewPage() {
                             {selectedTool === 'crop' && (
                                 <PhotoCropper onFinalize={(blob) => handleFinalize(blob)} />
                             )}
+                            {selectedTool === 'design' && <DesignStudio />}
                             {selectedTool === 'gallery' && (
-                                <Gallery isAdmin={false} />
+                                <SampleGallery isAdmin={false} />
                             )}
                         </div>
                     </motion.div>

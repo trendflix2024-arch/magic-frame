@@ -484,7 +484,7 @@ export function PhotoCropper({ onFinalize }: CropperProps) {
                         ) : (
                             <div className="w-full h-full flex flex-col items-center justify-center cursor-pointer">
                                 <ImagePlus size={48} className="text-slate-500 mb-3" />
-                                <p className="text-sm text-slate-400 font-medium">사진을 클릭하여 업로드</p>
+                                <p className="text-sm text-slate-400 font-medium">여기를 눌러 사진 선택</p>
                             </div>
                         )}
                     </div>
@@ -496,12 +496,12 @@ export function PhotoCropper({ onFinalize }: CropperProps) {
             {/* Controls */}
             <div className="lg:w-72 space-y-5 bg-white rounded-2xl p-5 border border-slate-100 shadow-sm h-fit">
                 <h3 className="text-sm font-bold text-slate-700 flex items-center gap-2">
-                    <span className="text-base">&#9986;</span> 사진 크롭
+                    <span className="text-base">&#9986;</span> 사진 자르기
                 </h3>
 
                 {/* Ratio */}
                 <div>
-                    <label className="text-sm font-medium text-slate-500 mb-2 block">크롭 비율</label>
+                    <label className="text-sm font-medium text-slate-500 mb-2 block">액자 방향</label>
                     <div className="flex gap-2">
                         {(['3:4', '4:3'] as const).map(r => (
                             <button key={r} onClick={() => setRatio(r)}
@@ -589,7 +589,7 @@ export function PhotoCropper({ onFinalize }: CropperProps) {
                 <div className="border-t border-slate-100 pt-4 space-y-3">
                     <div className="flex items-center justify-between">
                         <h4 className="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-                            <Type size={13} /> 텍스트 <span className="text-[10px] font-medium text-slate-400">(선택)</span>
+                            <Type size={13} /> 문구 <span className="text-[10px] font-medium text-slate-400">(선택)</span>
                         </h4>
                         <button onClick={addText}
                             className="flex items-center gap-1 px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-lg hover:bg-indigo-700 transition-colors">

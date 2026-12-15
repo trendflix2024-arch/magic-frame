@@ -1,26 +1,14 @@
 "use client";
 import Link from 'next/link';
 import { useRef, useState, useEffect } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Power, X, Users, ShoppingBag, Sun, CalendarDays } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Power, X, Users, ShoppingBag, Sun, CalendarDays, Image as PhotoIcon, Type } from 'lucide-react';
 import { MagicFrameLayout } from '@/components/magic-frame/MagicFrameLayout';
 import { ideas, categories } from './ideas';
+import { Print, featured, events } from './FramePrint';
 import s from './market.module.css';
 
 const colors = ['자연빛','따뜻한 빛','하얀 빛'];
-const featured = [0,64,54,55,6,60,12,18,36,42,13,9,58,19,48,61,41];
-const events:Record<number,number>={42:0,13:1,9:2,58:3};
 const shortcuts=[64,54,55,6];
-function Print({id}:{id:number}){
-    const {image,line}=ideas[id];
-    if(image===4)return <span className={s.sunflower}/>;
-    if(id===19)return <span className={s.verse}><b>†</b>항상 기뻐하라<small>데살로니가전서 5:16</small></span>;
-    if(id===48)return <span className={s.dawn}>하루에<br/>한 걸음씩</span>;
-    if(id===61)return <span className={s.letter}>너에게<br/><br/>늘 내 편이 되어줘서<br/>고마워.<br/>이번엔 내가 네 곁에<br/>있을게.<br/><br/>언제나 네 편이</span>;
-    const slot=events[id]??(image!==undefined&&image>4?image-5:image??0);
-    const sheet=id in events?'events':image!==undefined&&image>4?'gifts':'scenes';
-    return <><span className={s.photo} style={{backgroundImage:'url(/frame-'+sheet+'.png)',backgroundPosition:['0 0','100% 0','0 100%','100% 100%'][slot]}}/>
-        {id===64?<span className={s.memory}>보리야,<br/>함께 걸어줘서 고마워.</span>:![0,41,54].includes(id)&&<span className={s.vow}>{line}</span>}</>;
-}
 export default function MarketLanding() {
     const [index,setIndex]=useState(0);
     const [on,setOn]=useState(false);
@@ -137,7 +125,11 @@ export default function MarketLanding() {
                     <small>주문에 등록한 성함과 연락처로 확인해 주세요.</small>
                     <a href="/showroom.html#business" target="_blank" rel="noopener noreferrer">단체 제작 안내 및 견적 문의 ↗</a>
                 </div>}
-                <p>밑줄을 누르면 액자에, 나머지는 글로 보여드려요.</p>
+                <div className={s.legend}>
+                    <p>아이콘이 있는 항목을 누르면 액자에 예시가 나타나요.</p>
+                    <span><PhotoIcon size={16} aria-hidden="true"/>예시 사진</span>
+                    <span><Type size={16} aria-hidden="true"/>예시 문구</span>
+                </div>
                 <input type="search" aria-label="활용법 검색" value={query} placeholder="반려동물, 졸업, 태권도, 개업…" onChange={e=>{setQuery(e.target.value);setSelected(null)}}/>
                 {groups.map(c=>{
                     const list=results.filter(v=>v.group===c);
@@ -145,8 +137,16 @@ export default function MarketLanding() {
                     const detail=list.find(v=>v.i===selected);
                     return <section key={c} className={s.category}>
                         <h3>{c}</h3>
-                        <div>{list.map(v=><button key={v.i} data-preview={featured.includes(v.i)} aria-expanded={selected===v.i}
-                            onClick={()=>featured.includes(v.i)?select(v.i):setSelected(selected===v.i?null:v.i)}>{v.title}</button>)}</div>
+                        <div>{list.map(v=>{
+                            const preview=featured.includes(v.i);
+                            const photo=v.image!==undefined || v.i in events;
+                            const Icon=photo?PhotoIcon:Type;
+                            return <button key={v.i} data-preview={preview} aria-expanded={preview?undefined:selected===v.i}
+                                aria-label={preview?v.title+' 예시 '+(photo?'사진':'문구')+' 보기':undefined}
+                                onClick={()=>preview?select(v.i):setSelected(selected===v.i?null:v.i)}>
+                                {preview&&<Icon aria-hidden="true" size={15}/>}{v.title}
+                            </button>;
+                        })}</div>
                         {detail&&<p>{detail.tip} <a href={'/showroom.html?idea='+encodeURIComponent(detail.title)+'#business'} target="_blank" rel="noopener noreferrer">제작 문의 ↗</a></p>}
                     </section>
                 })}

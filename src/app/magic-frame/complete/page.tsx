@@ -113,15 +113,15 @@ export default function MagicFrameComplete() {
                         </div>
                     )}
 
-                    <a href="/showroom.html#photo" target="_blank" rel="noopener noreferrer"
+                    <a href="/showroom.html" target="_blank" rel="noopener noreferrer"
                         className="group flex items-center justify-between gap-2 overflow-hidden rounded-2xl bg-[#fff0de] py-4 pl-[5%] pr-[4%] text-left text-[#38251b] focus-visible:outline-indigo-600">
                         <span className="shrink-0">
                             <img src="/funsmarket.svg" alt="펀스마켓" width="60" height="18" />
                             <span className="mt-2 block text-[15px] font-bold leading-snug tracking-tight min-[360px]:text-[17px]">
                                 사진 한 장으로<br />또 뭘 만들 수 있을까?
                             </span>
-                            <span className="mt-3 block text-xs underline underline-offset-4 group-hover:text-[#a33e11]">
-                                사진 굿즈 구경하기 ↗<span className="sr-only"> (새 탭)</span>
+                            <span className="mt-3 block text-sm font-semibold underline underline-offset-4 group-hover:text-[#a33e11]">
+                                펀스마켓 쇼룸 구경하기 ↗<span className="sr-only"> (새 탭)</span>
                             </span>
                         </span>
                         <span className="relative aspect-[1.35] w-[45%] max-w-[175px]">

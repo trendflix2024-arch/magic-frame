@@ -1,9 +1,10 @@
 "use client";
 
+import { Play, ChevronDown } from "lucide-react";
 import { useEffect, useState } from 'react';
 
 function extractId(url: string): string | null {
-    if (!url) return null;
+    if (typeof url !== 'string' || !url) return null;
     const patterns = [
         /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
         /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
@@ -19,13 +20,18 @@ function extractId(url: string): string | null {
 }
 
 export function YoutubeCarousel() {
+    const [playing,setPlaying] = useState<number | null>(null);
     const [videos, setVideos] = useState<string[]>([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         fetch('/api/magic-frame/youtube')
             .then(r => r.json())
-            .then(d => setVideos(Array.isArray(d.videos) ? d.videos : []))
+            .then(d => {
+                const list = Array.isArray(d.videos) ? d.videos : [];
+                // Only the local preview needs a sample when storage is not configured.
+                setVideos(process.env.NODE_ENV === 'development' && !list.length ? ['iS7IxtEFdq0'] : list);
+            })
             .catch(() => setVideos([]))
             .finally(() => setLoading(false));
     }, []);
@@ -35,38 +41,34 @@ export function YoutubeCarousel() {
     const ids = videos.map(extractId).filter(Boolean) as string[];
     if (ids.length === 0) return null;
 
-    // 컨테이너: 9:16 세로 (270×480)
-    // iframe: 16:9 가로 (853×480) - 컨테이너 높이를 채우도록 가로로 확장하여 사이드를 크롭
-    const videoCard = (id: string, i: number) => (
-        <div
-            key={`${id}-${i}`}
-            className="relative snap-center flex-shrink-0 w-[270px] h-[480px] rounded-2xl overflow-hidden shadow-lg border border-slate-200 bg-black"
-        >
-            <iframe
-                width="853"
-                height="480"
-                src={`https://www.youtube.com/embed/${id}?rel=0&playsinline=1&mute=1`}
-                title="YouTube video player"
-                frameBorder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                className="absolute top-0"
-                style={{ left: '50%', transform: 'translateX(-50%)' }}
-            />
-        </div>
-    );
-
-    // 단일 영상: 가운데 정렬
-    if (ids.length === 1) {
-        return <div className="flex justify-center">{videoCard(ids[0], 0)}</div>;
-    }
-
-    // 여러 영상: 가로 스와이프
     return (
-        <div className="w-full overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4 px-4">
-            <div className="flex gap-3 w-max mx-auto">
-                {ids.map((id, i) => videoCard(id, i))}
-            </div>
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            {ids.map((id,i) => (
+                <div key={id+'-'+i} className="border-b border-slate-100 last:border-0">
+                    <button type="button" aria-expanded={playing===i} onClick={event=>{
+                        const opening = playing !== i;
+                        const row = event.currentTarget;
+                        setPlaying(opening ? i : null);
+                        if (opening) requestAnimationFrame(() => row.scrollIntoView({block:'start'}));
+                    }}
+                        style={{scrollMarginTop:64}}
+                        className="flex w-full items-center gap-3 p-3 text-left hover:bg-slate-50">
+                        <span className="relative grid h-14 w-20 shrink-0 place-items-center overflow-hidden rounded-lg bg-slate-700">
+                            <img src={'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'} alt="" className="absolute inset-0 h-full w-full object-cover opacity-85"/>
+                            <span className="relative grid size-8 place-items-center rounded-full bg-black/65 text-white"><Play size={15} fill="currentColor"/></span>
+                        </span>
+                        <span className="flex-1 text-base font-semibold text-slate-800">
+                            {playing===i?'영상 접기':'매직액자 쇼츠 보기'}{ids.length>1?' '+(i+1):''}
+                        </span>
+                        <ChevronDown size={18} className={playing===i?'rotate-180':''}/>
+                    </button>
+                    {playing===i&&<iframe
+                        className="mx-auto mb-3 aspect-[9/16] w-full max-w-[270px] rounded-xl bg-black"
+                        src={'https://www.youtube.com/embed/'+id+'?rel=0&playsinline=1&autoplay=1'}
+                        title={'매직액자 쇼츠 '+(i+1)}
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>}
+                </div>
+            ))}
         </div>
     );
 }
