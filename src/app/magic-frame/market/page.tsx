@@ -1,7 +1,7 @@
 "use client";
 import Link from 'next/link';
 import { useRef, useState, useEffect } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Power, X, Users, ShoppingBag, Sun } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Power, X, Users, ShoppingBag, Sun, CalendarDays } from 'lucide-react';
 import { MagicFrameLayout } from '@/components/magic-frame/MagicFrameLayout';
 import { ideas, categories } from './ideas';
 import s from './market.module.css';
@@ -122,12 +122,17 @@ export default function MarketLanding() {
             </div>
             <div className={s.actions}>
                 <Link className={s.primary} href="/magic-frame/market-login"><ShoppingBag size={17}/>구매자 로그인 <ArrowRight size={16}/></Link>
-                <button className={s.secondary} onClick={()=>open(true)}><Users size={19}/><span>단체·기관 고객<small>학교·도장·교회·기업 행사·팬 굿즈</small></span><ChevronRight size={18}/></button>
+                <button className={s.bulk} onClick={()=>open(true)}>
+                    <span className={s.secondary}><Users size={19}/><span>단체·기관 고객<small>학교·도장·교회·기업 행사·팬 굿즈</small></span><ChevronRight size={18}/></span>
+                    <span className={s.schedule}><CalendarDays size={16} aria-hidden="true"/><span><b>1,000개 이상</b> 주문은 행사일 기준 15~30일 전 사전 상담을 권장합니다.</span></span>
+                </button>
                 <Link href="/magic-frame/preview" className={s.try}>사진 편집 먼저 해보기 →</Link>
             </div>
             <dialog ref={dialog} aria-labelledby="idea-heading" className={s.sheet}>
                 <div className={s.title}><h2 id="idea-heading">{group?'단체·기관 고객':'액자, 어떻게 쓰일까요?'}</h2><button aria-label="닫기" onClick={()=>dialog.current?.close()}><X size={21}/></button></div>
                 {group&&<div className={s.group}>
+                    <b>대량 제작 일정 안내</b>
+                    <p>1,000개 이상 주문은 원활한 제작을 위해 행사일 기준 15~30일 전 사전 상담을 권장합니다.</p>
                     <Link href="/magic-frame/market-login">주문자 로그인 · 사진 등록 <ArrowRight size={16}/></Link>
                     <small>주문에 등록한 성함과 연락처로 확인해 주세요.</small>
                     <a href="/showroom.html#business" target="_blank" rel="noopener noreferrer">단체 제작 안내 및 견적 문의 ↗</a>
