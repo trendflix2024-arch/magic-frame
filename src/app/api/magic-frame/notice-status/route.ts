@@ -11,22 +11,24 @@ export async function POST(req: Request) {
     const signature = Buffer.from(req.headers.get('x-notice-signature') || '', 'base64');
     if (body.length > 16000 || signature.length !== 64 || !verify(null, Buffer.from(body), publicKey, signature))
         return new Response(null, {status: 403});
-    const { at, refs, names, since, salt } = JSON.parse(body);
+    const { at, refs, names, since, salt, parcels=[] } = JSON.parse(body);
     if (!Number.isSafeInteger(at) || Math.abs(Date.now()-at)>120000)
         return new Response(null,{status:400});
     if (names !== undefined) {
-        if (!Array.isArray(names) || !names.length || names.length>200 ||
-            !names.every(n=>typeof n==='string' && /^[a-f0-9]{64}$/.test(n)) ||
+        if (!Array.isArray(names) || !Array.isArray(parcels) || !(names.length+parcels.length) ||
+            names.length+parcels.length>200 ||
+            ![...names,...parcels].every(n=>typeof n==='string' && /^[a-f0-9]{64}$/.test(n)) ||
             typeof salt!=='string' || !/^[a-f0-9]{32}$/.test(salt) ||
             !Number.isSafeInteger(since) || since<at-31*86400000 || since>at)
             return new Response(null,{status:400});
         const wanted = new Set(names);
+        const tracking = new Set(parcels);
         const hash = (value:string) => createHash('sha256').update(salt+':'+value).digest('hex');
         const items = [];
         // Only return matches for this batch. Never expose photos, names or phone numbers.
         for (let offset=0; ; offset+=500) {
             const {data,error} = await supabaseAdmin.from('magic_frame_users')
-                .select('id,name,phone,source,image_url,submitted_at')
+                .select('id,name,phone,source,image_url,submitted_at,tracking_number')
                 .eq('submitted',true).gte('updated_at',new Date(since).toISOString())
                 .order('id').range(offset,offset+499);
             if (error || !data) return new Response(null,{status:503});
@@ -38,9 +40,11 @@ export async function POST(req: Request) {
                 const base = name.replace(/\d+$/, '');
                 const key = hash('name:'+name);
                 const alias = hash('name:'+base);
-                if (!wanted.has(key) && !wanted.has(alias)) continue;
+                const number = String(row.tracking_number || '').replace(/[\s-]/g,'');
+                const parcel = /^\d{8,20}$/.test(number) ? hash('parcel:'+number) : '';
+                if (!wanted.has(key) && !wanted.has(alias) && !tracking.has(parcel)) continue;
                 const tail = String(row.phone || '').replace(/\D/g,'').slice(-4);
-                items.push({id:hash('id:'+row.id), key, alias, source:row.source,
+                items.push({id:hash('id:'+row.id), key, alias, parcel, source:row.source,
                     phone:tail.length===4 ? hash('phone:'+tail) : null,
                     first:Date.parse(row.submitted_at)||latest, latest});
             }
